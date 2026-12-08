@@ -1,0 +1,48 @@
+{
+ "name": "ArifsLoop — বিজ্ঞান নোট ও এক্সাম",
+ "short_name": "ArifsLoop",
+ "description": "ষষ্ঠ, সপ্তম, অষ্টম ও নবম-দশম শ্রেণির বিজ্ঞানের অধ্যায়ভিত্তিক নোট, প্রতি অধ্যায়ে ৬০টি MCQ-এর প্রশ্ন ব্যাংক, উত্তরসহ সৃজনশীল প্রশ্ন, ফ্ল্যাশকার্ড, সৃজনশীল প্র্যাকটিস, ও মডেল টেস্ট। মোবাইলে অ্যাপের মতো ইনস্টল করা যায়।",
+ "lang": "bn",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f8fafd",
+ "theme_color": "#2440c8",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "প্রশ্ন ব্যাংক",
+   "url": "./#bank"
+  },
+  {
+   "name": "ফ্ল্যাশকার্ড",
+   "url": "./#cards"
+  },
+  {
+   "name": "মডেল টেস্ট",
+   "url": "./#model"
+  }
+ ]
+}

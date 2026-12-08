@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// ArifsLoop — Firestore নিরাপত্তা নিয়ম
+// নিচে PASTE_YOUR_UID_HERE-এর জায়গায় Firebase Authentication-এ তোমার
+// অ্যাকাউন্টের User UID বসাও (দুই পাশের ' ' চিহ্ন রেখে)।
+// শুধু ওই অ্যাকাউন্ট (arifhasan1595@gmail.com) ভিডিও যোগ, বদল বা মুছতে পারবে।
+// শিক্ষার্থীরা লগইন ছাড়া শুধু প্রকাশিত ভিডিওর তালিকা পড়তে পারবে।
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'PASTE_YOUR_UID_HERE'
+        && request.auth.token.email == 'arifhasan1595@gmail.com';
+    }
+
+    function validList(d) {
+      return d.keys().hasOnly(['list', 'updated'])
+        && d.keys().hasAll(['list', 'updated'])
+        && d.list is list
+        && d.list.size() <= 2000
+        && d.updated is int;
+    }
+
+    // শিক্ষার্থীদের জন্য: শুধু "দেখাবে" চালু থাকা ভিডিও
+    match /public/videos {
+      allow get: if true;
+      allow create, update: if isAdmin() && validList(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // শুধু অ্যাডমিন: লুকানো ভিডিওসহ পুরো তালিকা
+    match /private/videos {
+      allow get: if isAdmin();
+      allow create, update: if isAdmin() && validList(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // বাকি সবকিছু সবার জন্য বন্ধ
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

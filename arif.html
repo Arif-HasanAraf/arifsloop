@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ভিডিও প্যানেল · ArifsLoop</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=Tiro+Bangla&amp;display=swap">
+<link rel="stylesheet" href="arif.css">
+<script src="firebase-config.js" defer></script>
+<script src="arif.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2440c8"/><path d="M12.5 29.5 20 11l7.5 18.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="20" cy="22.5" rx="13" ry="4.6" transform="rotate(-18 20 22.5)" fill="none" stroke="#ffe24d" stroke-width="2.2"/><circle cx="29.4" cy="16.7" r="2.6" fill="#ffe24d" stroke="#2440c8" stroke-width="1.4"/></symbol>
+</svg>
+<header class="top">
+  <a class="brand" href="./" title="সাইটে ফিরে যাও"><svg aria-hidden="true"><use href="#logo"/></svg><b>Arifs<span>Loop</span></b></a>
+  <span class="tag">ভিডিও প্যানেল</span>
+  <div class="who" id="who" hidden><span id="whoMail"></span><button type="button" class="ghost" id="signOut">লগআউট</button></div>
+</header>
+
+<main id="app">
+  <p class="loading" id="loading">লোড হচ্ছে…</p>
+
+  <section class="card setup" id="setup" hidden>
+    <h1>প্যানেল এখনো চালু হয়নি</h1>
+    <p><code>firebase-config.js</code> ফাইলে Firebase-এর <code>apiKey</code> আর <code>projectId</code> বসানো নেই। README-এর “ভিডিও প্যানেল চালু করা” ধাপগুলো শেষ করে ফাইলটি আবার আপলোড করো।</p>
+  </section>
+
+  <section class="card login" id="login" hidden>
+    <h1>লগইন</h1>
+    <p class="muted">শুধু অ্যাডমিনের জন্য। শিক্ষার্থীদের লগইন লাগে না।</p>
+    <form id="loginForm" novalidate autocomplete="on">
+      <label>ইমেইল<input type="email" id="email" autocomplete="username" required maxlength="120" spellcheck="false"></label>
+      <label>পাসওয়ার্ড<input type="password" id="pass" autocomplete="current-password" required maxlength="200"></label>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button type="submit" class="primary" id="loginBtn">লগইন করো</button>
+      <button type="button" class="linkbtn" id="forgot">পাসওয়ার্ড ভুলে গেছি</button>
+    </form>
+  </section>
+
+  <div class="panel" id="panel" hidden>
+    <section class="card editor" aria-labelledby="formTitle">
+      <div class="ed-head"><h2 id="formTitle">নতুন ভিডিও</h2><button type="button" class="ghost" id="cancelEdit" hidden>বাতিল</button></div>
+      <form id="vForm" novalidate>
+        <fieldset>
+          <legend>শ্রেণি</legend>
+          <div class="chips" id="clsChips" role="radiogroup" aria-label="শ্রেণি"></div>
+        </fieldset>
+        <fieldset id="subjBox">
+          <legend>বিষয়</legend>
+          <div class="chips" id="subjChips" role="radiogroup" aria-label="বিষয়"></div>
+        </fieldset>
+        <label id="chBox">অধ্যায়<select id="ch"></select></label>
+        <label>ভিডিওর লিংক<input type="url" id="url" required maxlength="500" placeholder="ইউটিউব বা ফেসবুক লিংক পেস্ট করো" spellcheck="false" inputmode="url"></label>
+        <div class="preview" id="preview" hidden><img id="pvImg" alt=""><span id="pvTxt"></span></div>
+        <label>শিরোনাম<input type="text" id="title" required maxlength="150" placeholder="যেমন: ব্যাপন ও অভিস্রবণ এক ভিডিওতে"></label>
+        <div class="row2">
+          <label><span>ক্যাটাগরি <small>(ঐচ্ছিক)</small></span><input type="text" id="cat" maxlength="60" list="catList" placeholder="যেমন: পরীক্ষার টিপস"></label>
+          <label><span>ক্রম <small>(ঐচ্ছিক)</small></span><input type="number" id="ord" min="0" max="9999" step="1" placeholder="১ দিলে সবার আগে"></label>
+        </div>
+        <datalist id="catList"></datalist>
+        <label class="check"><input type="checkbox" id="show" checked> শিক্ষার্থীদের দেখাবে</label>
+        <p class="err" id="formErr" role="alert"></p>
+        <button type="submit" class="primary" id="saveBtn">ভিডিও যোগ করো</button>
+        <p class="hint">সেভ করলেই শিক্ষার্থীদের সাইটে চলে যায় (খোলা পেজে ১–২ মিনিটের মধ্যে)।</p>
+      </form>
+    </section>
+
+    <section class="card list" aria-labelledby="listTitle">
+      <div class="ls-head">
+        <h2 id="listTitle">সব ভিডিও <span id="count"></span></h2>
+        <input type="search" id="q" placeholder="খোঁজো" aria-label="ভিডিও খোঁজো" maxlength="80">
+      </div>
+      <div class="chips small" id="filterChips" role="group" aria-label="শ্রেণি অনুযায়ী দেখাও"></div>
+      <ul class="vlist" id="vlist"></ul>
+      <p class="empty" id="empty" hidden></p>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
